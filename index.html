@@ -25,164 +25,73 @@
             overflow-x: hidden;
         }
 
-        /* 背景光斑 */
-        .orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: 0.55;
-            z-index: 0;
-            pointer-events: none;
-            animation: float 16s ease-in-out infinite;
-        }
+        .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: .55; z-index: 0; pointer-events: none; animation: float 16s ease-in-out infinite; }
         .orb-1 { width: 460px; height: 460px; top: -120px; left: -80px; background: radial-gradient(circle, #0ea5e9, transparent 70%); }
         .orb-2 { width: 420px; height: 420px; top: 30%; right: -120px; background: radial-gradient(circle, #6366f1, transparent 70%); animation-delay: -5s; }
         .orb-3 { width: 380px; height: 380px; bottom: -100px; left: 28%; background: radial-gradient(circle, #22d3ee, transparent 70%); animation-delay: -10s; }
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(30px, -30px) scale(1.08); }
-        }
+        @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-30px) scale(1.08); } }
 
-        /* 细网格叠加 */
         .grid-overlay {
             position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            background-image:
-                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
             background-size: 56px 56px;
             mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.9), transparent 75%);
         }
 
-        /* 顶部导航 */
-        header {
-            position: sticky; top: 0; z-index: 20;
-            backdrop-filter: blur(16px);
-            background: rgba(7, 11, 20, 0.6);
-            border-bottom: 1px solid var(--border);
-        }
-        .nav {
-            max-width: 1080px; margin: 0 auto;
-            padding: 16px 24px;
-            display: flex; align-items: center; justify-content: space-between;
-        }
-        .logo {
-            font-weight: 700; font-size: 18px;
-            display: flex; align-items: center; gap: 10px;
-            color: #fff;
-        }
-        .logo .dot {
-            width: 12px; height: 12px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
-            box-shadow: 0 0 16px var(--accent);
-        }
+        header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); background: rgba(7,11,20,0.6); border-bottom: 1px solid var(--border); }
+        .nav { max-width: 1080px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 10px; color: #fff; }
+        .logo .dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 0 16px var(--accent); }
+        .nav-right { display: flex; align-items: center; gap: 22px; }
         .nav-links { display: flex; gap: 26px; }
         .nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; transition: color .2s; }
         .nav-links a:hover { color: #fff; }
+        .lang-btn {
+            background: rgba(56,189,248,0.10); border: 1px solid rgba(56,189,248,0.35);
+            color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: .5px;
+            padding: 6px 16px; border-radius: 999px; cursor: pointer; transition: all .2s;
+            font-family: inherit;
+        }
+        .lang-btn:hover { background: rgba(56,189,248,0.22); box-shadow: 0 0 14px rgba(56,189,248,0.35); }
 
-        /* 主体容器 */
         main { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-        /* Hero */
         .hero { text-align: center; padding: 96px 0 64px; animation: rise .8s ease both; }
-        .eyebrow {
-            display: inline-block; font-size: 12px; letter-spacing: 4px; color: var(--accent);
-            text-transform: uppercase; margin-bottom: 18px;
-            padding: 6px 16px; border: 1px solid rgba(56,189,248,0.3); border-radius: 999px;
-            background: rgba(56,189,248,0.08);
-        }
-        .hero h1 {
-            font-size: clamp(38px, 6vw, 62px); font-weight: 800; line-height: 1.15;
-            background: linear-gradient(120deg, #e0f2fe, #38bdf8 45%, #818cf8 80%);
-            -webkit-background-clip: text; background-clip: text; color: transparent;
-            letter-spacing: 1px;
-        }
-        .hero .tagline {
-            margin-top: 18px; font-size: clamp(16px, 2.2vw, 20px); color: var(--muted);
-        }
-        .hero .desc {
-            margin: 16px auto 0; max-width: 620px; font-size: 15px; color: var(--muted);
-        }
-        .stats {
-            margin-top: 36px; display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
-        }
+        .eyebrow { display: inline-block; font-size: 12px; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; margin-bottom: 18px; padding: 6px 16px; border: 1px solid rgba(56,189,248,0.3); border-radius: 999px; background: rgba(56,189,248,0.08); }
+        .hero h1 { font-size: clamp(38px, 6vw, 62px); font-weight: 800; line-height: 1.15; background: linear-gradient(120deg, #e0f2fe, #38bdf8 45%, #818cf8 80%); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 1px; }
+        .hero .tagline { margin-top: 18px; font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); }
+        .hero .desc { margin: 16px auto 0; max-width: 620px; font-size: 15px; color: var(--muted); }
+        .stats { margin-top: 36px; display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; }
         .stat { text-align: center; }
-        .stat b {
-            font-size: 30px; font-weight: 800;
-            background: linear-gradient(120deg, #38bdf8, #818cf8);
-            -webkit-background-clip: text; background-clip: text; color: transparent;
-        }
+        .stat b { font-size: 30px; font-weight: 800; background: linear-gradient(120deg, #38bdf8, #818cf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
         .stat span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
 
-        /* 文章区 */
         .section { padding: 40px 0 72px; }
         .section-head { text-align: center; margin-bottom: 40px; }
-        .section-head h2 {
-            font-size: 28px; font-weight: 700; color: #fff;
-            display: inline-flex; align-items: center; gap: 14px;
-        }
-        .section-head h2::before, .section-head h2::after {
-            content: ""; width: 44px; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent));
-        }
+        .section-head h2 { font-size: 28px; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 14px; }
+        .section-head h2::before, .section-head h2::after { content: ""; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent)); }
         .section-head h2::after { background: linear-gradient(90deg, var(--accent), transparent); }
         .section-head p { margin-top: 8px; color: var(--muted); font-size: 14px; }
 
-        .grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 22px;
-        }
-        .card {
-            position: relative; display: block; text-decoration: none;
-            background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-            padding: 24px 22px; overflow: hidden;
-            backdrop-filter: blur(12px);
-            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-            animation: rise .6s ease both;
-        }
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(56,189,248,0.45);
-            box-shadow: 0 18px 48px rgba(14, 116, 194, 0.22);
-        }
-        .card::after {
-            content: ""; position: absolute; inset: 0;
-            background: radial-gradient(circle at 20% 0%, rgba(56,189,248,0.12), transparent 55%);
-            opacity: 0; transition: opacity .3s;
-        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+        .card { position: relative; display: block; text-decoration: none; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px 22px; overflow: hidden; backdrop-filter: blur(12px); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; animation: rise .6s ease both; }
+        .card:hover { transform: translateY(-8px); border-color: rgba(56,189,248,0.45); box-shadow: 0 18px 48px rgba(14,116,194,0.22); }
+        .card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 0%, rgba(56,189,248,0.12), transparent 55%); opacity: 0; transition: opacity .3s; }
         .card:hover::after { opacity: 1; }
-        .tag {
-            display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 999px;
-            margin-bottom: 14px; letter-spacing: 1px;
-        }
+        .tag { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin-bottom: 14px; letter-spacing: 1px; }
         .tag.web { color: #7dd3fc; background: rgba(14,165,233,0.14); border: 1px solid rgba(14,165,233,0.3); }
         .tag.net { color: #a5b4fc; background: rgba(99,102,241,0.14); border: 1px solid rgba(99,102,241,0.3); }
         .tag.base { color: #6ee7b7; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.3); }
         .tag.com { color: #fcd34d; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.3); }
         .card h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 8px; line-height: 1.45; }
         .card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
-        .card .more {
-            display: inline-block; margin-top: 14px; font-size: 13px; color: var(--accent);
-        }
+        .card .more { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--accent); }
         .card:hover .more { text-shadow: 0 0 12px rgba(56,189,248,0.7); }
 
-        /* 页脚 */
-        footer {
-            position: relative; z-index: 1; text-align: center;
-            padding: 40px 24px 48px; color: var(--muted); font-size: 13px;
-            border-top: 1px solid var(--border);
-        }
+        footer { position: relative; z-index: 1; text-align: center; padding: 40px 24px 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
         footer .heart { color: #fb7185; }
 
-        @keyframes rise {
-            from { opacity: 0; transform: translateY(24px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 640px) {
-            .nav-links { display: none; }
-            .hero { padding: 64px 0 48px; }
-            .stats { gap: 28px; }
-        }
+        @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .nav-links { display: none; } .hero { padding: 64px 0 48px; } .stats { gap: 28px; } }
     </style>
 </head>
 <body>
@@ -193,11 +102,14 @@
 
     <header>
         <nav class="nav">
-            <div class="logo"><span class="dot"></span>我的个人空间</div>
-            <div class="nav-links">
-                <a href="#">首页</a>
-                <a href="#articles">文章</a>
-                <a href="#about">关于</a>
+            <div class="logo"><span class="dot"></span><span data-zh="我的个人空间" data-en="My Personal Space">我的个人空间</span></div>
+            <div class="nav-right">
+                <div class="nav-links">
+                    <a href="#" data-zh="首页" data-en="Home">首页</a>
+                    <a href="#articles" data-zh="文章" data-en="Articles">文章</a>
+                    <a href="#about" data-zh="关于" data-en="About">关于</a>
+                </div>
+                <button class="lang-btn" id="langToggle" aria-label="Switch language">EN</button>
             </div>
         </nav>
     </header>
@@ -205,80 +117,101 @@
     <main>
         <section class="hero">
             <span class="eyebrow">WELCOME TO MY SPACE</span>
-            <h1>我的个人空间</h1>
-            <p class="tagline">记录学习 · 分享成长 · 探索安全</p>
-            <p class="desc">
-                这里收录我在编程、网络安全与渗透测试方向的学习笔记和实验报告，
-                记录一路走来的每一次探索与思考。
-            </p>
+            <h1 data-zh="我的个人空间" data-en="My Personal Space">我的个人空间</h1>
+            <p class="tagline" data-zh="记录学习 · 分享成长 · 探索安全" data-en="Learn · Share · Explore Security">记录学习 · 分享成长 · 探索安全</p>
+            <p class="desc" data-zh="这里收录我在编程、网络安全与渗透测试方向的学习笔记和实验报告，记录一路走来的每一次探索与思考。" data-en="A collection of my study notes and lab reports on programming, cybersecurity, and penetration testing — documenting every step of my journey.">这里收录我在编程、网络安全与渗透测试方向的学习笔记和实验报告，记录一路走来的每一次探索与思考。</p>
             <div class="stats">
-                <div class="stat"><b>8</b><span>篇文章</span></div>
-                <div class="stat"><b>5</b><span>Web 安全</span></div>
-                <div class="stat"><b>3</b><span>网络方向</span></div>
+                <div class="stat"><b>8</b><span data-zh="篇文章" data-en="Articles">篇文章</span></div>
+                <div class="stat"><b>5</b><span data-zh="Web 安全" data-en="Web Security">Web 安全</span></div>
+                <div class="stat"><b>3</b><span data-zh="网络方向" data-en="Networking">网络方向</span></div>
             </div>
         </section>
 
         <section class="section" id="articles">
             <div class="section-head">
-                <h2>学习笔记</h2>
-                <p>持续更新中的实验报告与心得</p>
+                <h2 data-zh="学习笔记" data-en="Study Notes">学习笔记</h2>
+                <p data-zh="持续更新中的实验报告与心得" data-en="Lab reports and reflections, continuously updated">持续更新中的实验报告与心得</p>
             </div>
             <div class="grid">
                 <a class="card" href="一句话木马/">
-                    <span class="tag web">Web 安全</span>
-                    <h3>一句话木马（WebShell）实验报告</h3>
-                    <p>原理、实机复现与防护，附完整命令执行记录。</p>
-                    <span class="more">阅读 →</span>
+                    <span class="tag web" data-zh="Web 安全" data-en="Web Security">Web 安全</span>
+                    <h3 data-zh="一句话木马（WebShell）实验报告" data-en="One-Line WebShell Lab Report">一句话木马（WebShell）实验报告</h3>
+                    <p data-zh="原理、实机复现与防护，附完整命令执行记录。" data-en="Principles, hands-on reproduction, and defense, with full command-execution logs.">原理、实机复现与防护，附完整命令执行记录。</p>
+                    <span class="more" data-zh="阅读 →" data-en="Read →">阅读 →</span>
                 </a>
                 <a class="card" href="curl主动扫描/">
-                    <span class="tag web">Web 安全</span>
-                    <h3>curl 主动扫描报告</h3>
-                    <p>安全响应头与敏感路径的主动探测分析。</p>
-                    <span class="more">阅读 →</span>
+                    <span class="tag web" data-zh="Web 安全" data-en="Web Security">Web 安全</span>
+                    <h3 data-zh="curl 主动扫描报告" data-en="curl Active Scanning Report">curl 主动扫描报告</h3>
+                    <p data-zh="安全响应头与敏感路径的主动探测分析。" data-en="Active probing of security headers and sensitive paths.">安全响应头与敏感路径的主动探测分析。</p>
+                    <span class="more" data-zh="阅读 →" data-en="Read →">阅读 →</span>
                 </a>
                 <a class="card" href="qq文件传输/">
-                    <span class="tag net">网络分析</span>
-                    <h3>QQ 局域网文件传输明文风险分析</h3>
-                    <p>基于 Wireshark 抓包的数据包与协议分析。</p>
-                    <span class="more">阅读 →</span>
+                    <span class="tag net" data-zh="网络分析" data-en="Network Analysis">网络分析</span>
+                    <h3 data-zh="QQ 局域网文件传输明文风险分析" data-en="Plaintext Risk Analysis of QQ LAN File Transfer">QQ 局域网文件传输明文风险分析</h3>
+                    <p data-zh="基于 Wireshark 抓包的数据包与协议分析。" data-en="Packet and protocol analysis based on Wireshark captures.">基于 Wireshark 抓包的数据包与协议分析。</p>
+                    <span class="more" data-zh="阅读 →" data-en="Read →">阅读 →</span>
                 </a>
                 <a class="card" href="子网掩码/">
-                    <span class="tag base">网络基础</span>
-                    <h3>子网掩码运算报告</h3>
-                    <p>原理、AND 运算与子网划分典型案例。</p>
-                    <span class="more">阅读 →</span>
+                    <span class="tag base" data-zh="网络基础" data-en="Networking Basics">网络基础</span>
+                    <h3 data-zh="子网掩码运算报告" data-en="Subnet Mask Calculation Report">子网掩码运算报告</h3>
+                    <p data-zh="原理、AND 运算与子网划分典型案例。" data-en="Principles, AND operations, and subnetting examples.">原理、AND 运算与子网划分典型案例。</p>
+                    <span class="more" data-zh="阅读 →" data-en="Read →">阅读 →</span>
                 </a>
                 <a class="card" href="皮卡丘靶场/">
-                    <span class="tag web">Web 安全</span>
-                    <h3>皮卡丘靶场 · 暴力破解学习报告</h3>
-                    <p>基于表单爆破、验证码绕过与 Token 防爆破。</p>
-                    <span class="more">阅读 →</span>
+                    <span class="tag web" data-zh="Web 安全" data-en="Web Security">Web 安全</span>
+                    <h3 data-zh="皮卡丘靶场 · 暴力破解学习报告" data-en="Pikachu Range · Brute Force Study Report">皮卡丘靶场 · 暴力破解学习报告</h3>
+                    <p data-zh="基于表单爆破、验证码绕过与 Token 防爆破。" data-en="Form-based brute force, CAPTCHA bypass, and token anti-brute-force.">基于表单爆破、验证码绕过与 Token 防爆破。</p>
+                    <span class="more" data-zh="阅读 →" data-en="Read →">阅读 →</span>
                 </a>
                 <a class="card" href="笑脸漏洞/">
-                    <span class="tag web">Web 安全</span>
-                    <h3>笑脸漏洞木马实验</h3>
-                    <p>getuid / whoami / id 权限身份分析。</p>
-                    <span class="more">阅读 →</span>
+                    <span class="tag web" data-zh="Web 安全" data-en="Web Security">Web 安全</span>
+                    <h3 data-zh="笑脸漏洞木马实验" data-en="Smiley Backdoor Experiment">笑脸漏洞木马实验</h3>
+                    <p data-zh="getuid / whoami / id 权限身份分析。" data-en="getuid / whoami / id privilege &amp; identity analysis.">getuid / whoami / id 权限身份分析。</p>
+                    <span class="more" data-zh="阅读 →" data-en="Read →">阅读 →</span>
                 </a>
                 <a class="card" href="网络渗透测试实验报告/">
-                    <span class="tag web">渗透测试</span>
-                    <h3>网络渗透测试实验报告</h3>
-                    <p>网络扫描、嗅探、CTF、XSS 与 SQL 注入实战合集。</p>
-                    <span class="more">阅读 →</span>
+                    <span class="tag web" data-zh="渗透测试" data-en="Penetration Testing">渗透测试</span>
+                    <h3 data-zh="网络渗透测试实验报告" data-en="Network Penetration Testing Lab Reports">网络渗透测试实验报告</h3>
+                    <p data-zh="网络扫描、嗅探、CTF、XSS 与 SQL 注入实战合集。" data-en="Scanning, sniffing, CTF, XSS, and SQL injection — a practical collection.">网络扫描、嗅探、CTF、XSS 与 SQL 注入实战合集。</p>
+                    <span class="more" data-zh="阅读 →" data-en="Read →">阅读 →</span>
                 </a>
                 <a class="card" href="对网络安全等级保护二级的理解/">
-                    <span class="tag com">安全合规</span>
-                    <h3>对网络安全等级保护二级的理解</h3>
-                    <p>等保二级的基本认识、内容与学习体会。</p>
-                    <span class="more">阅读 →</span>
+                    <span class="tag com" data-zh="安全合规" data-en="Security Compliance">安全合规</span>
+                    <h3 data-zh="对网络安全等级保护二级的理解" data-en="Understanding MLPS Level 2 (等保二级)">对网络安全等级保护二级的理解</h3>
+                    <p data-zh="等保二级的基本认识、内容与学习体会。" data-en="Basics, scope, and reflections on MLPS Level 2.">等保二级的基本认识、内容与学习体会。</p>
+                    <span class="more" data-zh="阅读 →" data-en="Read →">阅读 →</span>
                 </a>
             </div>
         </section>
     </main>
 
     <footer id="about">
-        <p>© 2026 我的个人空间 · 用 <span class="heart">♥</span> 记录每一段学习旅程</p>
-        <p style="margin-top:6px;">内容仅供学习交流，请遵守相关法律法规。</p>
+        <p data-zh="© 2026 我的个人空间 · 用 <span class='heart'>♥</span> 记录每一段学习旅程" data-en="© 2026 My Personal Space · Recording every step of the journey with <span class='heart'>♥</span>">© 2026 我的个人空间 · 用 <span class="heart">♥</span> 记录每一段学习旅程</p>
+        <p style="margin-top:6px;" data-zh="内容仅供学习交流，请遵守相关法律法规。" data-en="Content is for learning purposes only. Please comply with applicable laws and regulations.">内容仅供学习交流，请遵守相关法律法规。</p>
     </footer>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById('langToggle');
+            function apply(lang) {
+                root.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+                document.title = (lang === 'zh') ? '我的个人空间 · 学习笔记' : 'My Personal Space · Study Notes';
+                var nodes = document.querySelectorAll('[data-zh]');
+                for (var i = 0; i < nodes.length; i++) {
+                    nodes[i].innerHTML = (lang === 'zh') ? nodes[i].getAttribute('data-zh') : nodes[i].getAttribute('data-en');
+                }
+                btn.textContent = (lang === 'zh') ? 'EN' : '中文';
+                try { localStorage.setItem('lang', lang); } catch (e) {}
+            }
+            btn.addEventListener('click', function () {
+                var cur = root.lang.indexOf('en') === 0 ? 'en' : 'zh';
+                apply(cur === 'zh' ? 'en' : 'zh');
+            });
+            var saved = 'zh';
+            try { saved = localStorage.getItem('lang') || 'zh'; } catch (e) {}
+            apply(saved);
+        })();
+    </script>
 </body>
 </html>
