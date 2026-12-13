@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实验报告三 · CTF 实践</title>
+<style>
+:root{--bg:#0b1220;--card:rgba(15,20,30,.85);--border:rgba(255,255,255,.12);--accent:#00a2ff;--text:#e6edf3;--muted:#9aa7b4}
+*{box-sizing:border-box}
+body{margin:0;padding:48px 20px;background:linear-gradient(160deg,#0b1220 0%,#0d1b2e 50%,#0b1220 100%);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);padding:36px;margin-bottom:24px}
+h1{text-align:center;color:#fff;text-shadow:0 0 14px rgba(0,162,255,.8);margin:0 0 6px}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 24px}
+h2{color:var(--accent);border-left:4px solid var(--accent);padding-left:12px;margin-top:30px}
+h3{color:#cfe3ff}
+p{margin:10px 0}
+p.li{margin:6px 0;padding-left:18px;position:relative}
+p.li::before{content:"•";position:absolute;left:2px;color:var(--accent)}
+code{background:rgba(0,162,255,.12);color:#7fd0ff;padding:2px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.95em}
+pre{background:#050a12;border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;color:#d7e4f0;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.dl{margin:4px 0}
+.dl a{display:inline-block;margin:3px 14px 3px 0}
+.gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+figure{margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#050a12}
+figure img{width:100%;display:block}
+figcaption{padding:8px 12px;font-size:12px;color:var(--muted);word-break:break-all}
+.note{color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:26px;padding-top:14px}
+.back{text-align:center;margin-top:8px}
+hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>实验报告三 · CTF 实践</h1>
+    <p class="subtitle">WebDeveloper 靶机渗透</p>
+    <p>桂林电子科技大学2026-2027学年 第 1学期</p>
+<p>网络渗透测试实验报告</p>
+<h3>1.实验目的和要求</h3>
+<h3>实验目的：通过对目标靶机的渗透过程，了解CTF竞赛模式，理解CTF涵盖的知识范围，如MISC、PPC、WEB等，通过实践，加强团队协作能力，掌握初步CTF实战能力及信息收集能力。熟悉网络扫描、探测HTTP web服务、目录枚举、提权、图像信息提取、密码破解等相关工具的使用。</h3>
+<p>系统环境：Kali Linux 2、WebDeveloper靶机来源：https://www.vulnhub.com/</p>
+<p>实验工具：不限实验</p>
+<h3>2.实验步骤</h3>
+<p>发现目标 (netdiscover)，找到WebDeveloper的IP地址</p>
+<p>通过nmap扫描该网段，在用浏览器确定其是否是目标的IP地址。</p>
+<p>2、利用NMAP扫描目标主机，发现目标主机端口开放、服务情况</p>
+<p>利用nmap扫描，发现存活端口</p>
+<p>22端口：提供 SSH 远程登录服务，可以远程连接服务器命令行</p>
+<p>80端口：提供 HTTP 网页服务</p>
+<p>3、若目标主机提供了HTTP服务，尝试利用浏览器访问目标网站</p>
+<p>访问</p>
+<p>*网站标题 EXAMPLE SITE，副标题 Just another WordPress site，可以判断目标网站是 WordPress 内容管理系统搭建。</p>
+<p>*页面是 WordPress 安装后的默认首页，文章Hello world!。</p>
+<p>*WordPress 存在专属后台登录地址：http://192.168.10.130/wp-login.php，可以尝试进行账号探测、密码爆破。</p>
+<p>*页面带有搜索框、文章归档、评论模块，说明网站具备完整 WordPress 功能，可以进一步扫描插件、主题漏洞。</p>
+<p>利用whatweb探测目标网站使用的CMS模板。截图。分析使用的CMS是什么</p>
+<p>由图，由MetaGenerator[WordPress 4.9.8]与WordPress[4.9.8]共同确认了使用的cms是WordPress【4.9.8】</p>
+<p>网络搜索wpscan</p>
+<p>6、使用 Dirb 爆破网站目录。（Dirb 是一个专门用于爆破目录的工具，在 Kali 中默认已经安装，类似工具还有国外的patator，dirsearch，DirBuster， 国内的御剑）截图。找到一个似乎和网络流量有关的目录（路径）。</p>
+<p>浏览器访问该目录（路径），发现一个cap文件。截图</p>
+<h3>.</h3>
+<h3>8.利用Wireshark分析该数据包，分析TCP数据流。找到什么有用的信息？截图</h3>
+<h3>9.利用上一步得到的信息进入网站后台。</h3>
+<h3>实验小结</h3>
+<p>通过本次 CTF 实践实验，我学习了使用 Netdiscover 和 Nmap 进行目标主机发现与端口扫描，并利用 WhatWeb 识别出目标网站使用的是 WordPress CMS。随后通过目录枚举发现了相关数据文件，使用 Wireshark 对网络数据包及 TCP 数据流进行分析，从中获取有效信息并成功进入网站后台。通过本次实验，我进一步熟悉了 Kali Linux 下常见网络安全工具的使用，提高了信息收集、漏洞分析和问题排查能力，也加深了对 CTF 渗透测试基本流程的理解。</p>
+    
+    <h2>附件下载</h2><p class='dl'><a href="网络渗透测试实验报告三.docx">📄 下载原报告（Word）</a></p>
+    <p class="note">本页内容整理自个人学习笔记，仅供学习交流。</p>
+  </div>
+  <div class="back"><a href="./">&larr; 返回</a></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实验报告二 · 网络嗅探与身份认证</title>
+<style>
+:root{--bg:#0b1220;--card:rgba(15,20,30,.85);--border:rgba(255,255,255,.12);--accent:#00a2ff;--text:#e6edf3;--muted:#9aa7b4}
+*{box-sizing:border-box}
+body{margin:0;padding:48px 20px;background:linear-gradient(160deg,#0b1220 0%,#0d1b2e 50%,#0b1220 100%);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);padding:36px;margin-bottom:24px}
+h1{text-align:center;color:#fff;text-shadow:0 0 14px rgba(0,162,255,.8);margin:0 0 6px}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 24px}
+h2{color:var(--accent);border-left:4px solid var(--accent);padding-left:12px;margin-top:30px}
+h3{color:#cfe3ff}
+p{margin:10px 0}
+p.li{margin:6px 0;padding-left:18px;position:relative}
+p.li::before{content:"•";position:absolute;left:2px;color:var(--accent)}
+code{background:rgba(0,162,255,.12);color:#7fd0ff;padding:2px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.95em}
+pre{background:#050a12;border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;color:#d7e4f0;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.dl{margin:4px 0}
+.dl a{display:inline-block;margin:3px 14px 3px 0}
+.gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+figure{margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#050a12}
+figure img{width:100%;display:block}
+figcaption{padding:8px 12px;font-size:12px;color:var(--muted);word-break:break-all}
+.note{color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:26px;padding-top:14px}
+.back{text-align:center;margin-top:8px}
+hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>实验报告二 · 网络嗅探与身份认证</h1>
+    <p class="subtitle">Wireshark / ARP 欺骗 / FTP 还原 / 密码破解</p>
+    <p>桂林电子科技大学2026-2027学年 第 1学期</p>
+<p>网络渗透测试实验报告</p>
+<h3>实验目的和要求</h3>
+<p>1、通过使用Wireshark软件掌握Sniffer（嗅探器）工具的使用方法，实现捕捉HTTP等协议的数据包，以理解TCP/IP协议中多种协议的数据结构、通过实验了解HTTP等协议明文传输的特性。</p>
+<p>2、研究交换环境下的网络嗅探实现及防范方法，研究并利用ARP协议的安全漏洞，通过Arpspoof或（pktbuilder、pktplayer）实现ARP欺骗以捕获内网其他用户数据。</p>
+<p>3、能利用BrupSuite实现网站登录暴力破解获得登录密码。</p>
+<p>4、能实现ZIP密码破解，理解安全密码的概念和设置。</p>
+<p>系统环境：Kali Linux 2、Windows</p>
+<p>网络环境：交换网络结构</p>
+<p>实验工具：Arpspoof（pktbuilder、pktplayer）、WireShark、BurpSuite、fcrackzip（用于zip密码破解）。</p>
+<h3>实验步骤</h3>
+<p>1、A主机上外网，B运行sinffer(Wireshark)选定只抓源为A的数据)。</p>
+<p>1.1 写出以上过滤语句。</p>
+<p>Ip.addr == A的IP地址。</p>
+<p>1.2 在互联网上找到任意一个以明文方式传递用户帐号、密码的网站，B是否能看到A和外网（该网站）的通信（A刚输入的帐户和口令）？为什么？</p>
+<p>不能</p>
+<p>A的数据包不会经过B，A会直接将数据发往网卡，B无法接受到帧，无法捕获。</p>
+<p>为了捕获A到外网的数据，B实施ARP欺骗攻击，B将冒充该子网的什么实体？</p>
+<p>将会冒充该子网的网卡。</p>
+<p>2.2物理机使用pktbuilder、pktplayer工具完成，（假设使用arpspoof实施欺骗，写出命令格式。）</p>
+<p>由图，可知B主机已经冒充了A的路由器的网卡，此后A传输的数据帧都需要经过B这台主机，由此B可捕获A上网的数据。</p>
+<p>B是否能看到A和外网的通信（A输入的帐户和口令）？截图Wireshark中显示的明文信息。</p>
+<p>只要A与外网的通信并未加密，B主机就可以看到。</p>
+<p>3. FTP数据还原部分：利用WireShark打开实验附件data.pcapng。</p>
+<p>3.1 FTP服务器的IP地址是多少？你是如何发现其为FTP服务器的？</p>
+<p>IP地址为197.168.182.1，</p>
+<p>出现了220/331/230/227/150/226 应答码</p>
+<p>2202 成功服务就绪，等待新用户登录（服务端主动发欢迎横幅）</p>
+<p>331  中间态用户名已接受，还需要密码</p>
+<p>230 成功用户已登录，可以执行后续命令</p>
+<p>227 成功进入被动模式，括号里回显服务器数据连接地址</p>
+<p>150 预备文件状态正常，即将打开数据连接开始传输</p>
+<p>226 成功关闭数据连接，本次传输请求已完成</p>
+<p>3.2客户端登录FTP服务器的账号和密码分别是什么?</p>
+<p>账号为student</p>
+<p>密码为sN46I5y</p>
+<p>3.3 客户端从FTP下载或查看了2个文件，一个为ZIP文件，一个为TXT文件，文件名分别是什么？提示：文件名有可能是中文。</p>
+<p>1.Zip</p>
+<p>复习题.txt</p>
+<p>3.4 还原ZIP文件并打开（ZIP有解压密码，试图破解，提示：密码全为数字，并为6位）。截图破解过程。</p>
+<p>首先在wireshark中导出该文件数据，然后将其放入kali，用fcrackzip暴力破解，得到密码为123456.</p>
+<p>4、网站登录密码（虚拟机实现）</p>
+<p>利用人们平时常用的词、句破译，如果说暴力破解是一个一个的尝试那么字典破译就是利用人们习惯用人名、地名或者常见的词语设置成密码的习惯进行破译。字典破译速度比暴力破译更快但是有时候密码设置中包含了没有字典库中的词句就无法破解出来了，因此有好的字典是关键。</p>
+<p>以metasploitable2里面的DVWA作为目标网站，构造字典（wordlist），其中包含你的正确密码，利用burpsuite进行字典攻击，实施字典攻击，你是如何判断某个密码为破解得到的正确密码，截图。</p>
+<p>扫描该网段，得到metasploitable2的IP地址</p>
+<p>打来kali中的burp，点击到proxy的界面，之后从这进入浏览器，登录dvwn,将security改为low，之后重新登录，密码随便输一个，随后抓住这个包，将其送往intruder，设置一个字典，打开payloads设置，进行爆破。</p>
+<p>在pretty中发现welcome——————，便可确定其为密码。</p>
+<p>5、MD5破解</p>
+<p>SqlMap得到某数据库用户表信息，用户口令的MD5值为7282C5050CFE7DF5E09A33CA456B94AE</p>
+<p>那么，口令的明文是什么？（提示：MD5值破解）</p>
+<p>明文为iampotato</p>
+<p>利用kali中John，先解压自带 rockyou 字典，在利用John进行破解</p>
+<p>思考问题：</p>
+<p>谈谈如何防止ARP攻击。</p>
+<p>安全的密码（口令）应遵循的原则。</p>
+<p>谈谈字典攻击中字典的重要性。</p>
+<h3>1、谈谈如何防止 ARP 攻击</h3>
+<p>ARP 攻击本质是发送伪造 ARP 报文，篡改 IP 与 MAC 地址的映射关系，实现流量劫持。防护方法：</p>
+<p>IP+MAC 静态绑定：在主机、网关、交换机上做 IP 和 MAC 双向静态绑定，拒绝非法 ARP 应答。</p>
+<p>交换机配置 DAI（动态 ARP 检测）+DHCP Snooping：只信任合法 DHCP 分配的主机，拦截伪造 ARP 包，是企业内网最有效的手段。</p>
+<p>划分 VLAN：缩小二层广播域，ARP 欺骗只能在同一个广播域生效，限制攻击扩散范围。</p>
+<p>主机端防护：安装 ARP 防火墙，实时监控本机 ARP 缓存表，发现异常映射及时告警。</p>
+<p>业务流量加密：网站、服务使用 HTTPS 等加密协议，即使被劫持抓包，也无法读取明文数据。</p>
+<p>定期巡检：查看 ARP 缓存，发现同一个 IP 对应多个 MAC 地址，及时排查攻击。</p>
+<h3>2、安全的密码（口令）应遵循的原则</h3>
+<p>保证足够长度：密码长度建议不少于 8 位，重要账号建议 12 位以上，提升爆破难度。</p>
+<p>具备足够复杂度：混合包含大小写字母、数字、特殊符号，不要只用纯数字、纯字母。</p>
+<p>避免使用个人相关信息：不要使用生日、手机号、姓名、学号、连续数字（123456）、默认口令等弱口令。</p>
+<p>密码不重复复用：不同网站、系统使用独立密码，防止一处泄露，所有账号沦陷。</p>
+<p>定期更换密码：重要系统定期更换口令，不要长期固定不变。</p>
+<p>搭配多因素认证 MFA：开启验证码、令牌等二次验证，即使密码泄露，攻击者也难以登录。</p>
+<h3>3、谈谈字典攻击中字典的重要性</h3>
+<p>字典攻击是把字典里的候选字符串依次计算哈希，和目标哈希比对来尝试破解，字典是攻击的核心：</p>
+<p>决定攻击成功率：大多数人设置密码存在规律（弱口令、泄露密码、名字变形等），高质量字典收录这些高频密码，命中率远高于无差别暴力穷举；字典质量差，基本无法破解。</p>
+<p>决定攻击效率：相比暴力穷举所有字符组合，字典只尝试高概率密码，极大减少计算量，节省爆破时间。</p>
+<p>字典分两种：通用字典（如 rockyou.txt，收集全网泄露密码，适合泛扫描）；社工定制字典（收集目标姓名、生日、编号等信息生成，定向攻击成功率更高）。</p>
+<p>存在局限性：如果目标密码不在字典内，字典攻击直接失败，这也是复杂无规律密码可以抵御字典爆破的原因。</p>
+<p>3. 实验小结</p>
+<p>通过本次实验，我学习了使用 Wireshark 进行数据包捕获与分析，了解了 ARP 欺骗、FTP 数据还原、ZIP 密码破解、Burp Suite 字典攻击以及 MD5 破解等操作。通过实际实验，我进一步认识到明文传输和弱口令可能带来的安全风险，也提高了使用网络安全工具进行分析和验证的能力。本次实验让我更加深刻地理解了网络安全防护的重要性，为今后的学习积累了实践经验。</p>
+    
+    <h2>附件下载</h2><p class='dl'><a href="网络渗透测试实验报告二.docx">📄 下载原报告（Word）</a></p>
+    <p class="note">本页内容整理自个人学习笔记，仅供学习交流。</p>
+  </div>
+  <div class="back"><a href="./">&larr; 返回</a></div>
+</div>
+</body>
+</html>

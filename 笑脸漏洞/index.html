@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>笑脸漏洞木马实验</title>
+<style>
+:root{--bg:#0b1220;--card:rgba(15,20,30,.85);--border:rgba(255,255,255,.12);--accent:#00a2ff;--text:#e6edf3;--muted:#9aa7b4}
+*{box-sizing:border-box}
+body{margin:0;padding:48px 20px;background:linear-gradient(160deg,#0b1220 0%,#0d1b2e 50%,#0b1220 100%);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);padding:36px;margin-bottom:24px}
+h1{text-align:center;color:#fff;text-shadow:0 0 14px rgba(0,162,255,.8);margin:0 0 6px}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 24px}
+h2{color:var(--accent);border-left:4px solid var(--accent);padding-left:12px;margin-top:30px}
+h3{color:#cfe3ff}
+p{margin:10px 0}
+p.li{margin:6px 0;padding-left:18px;position:relative}
+p.li::before{content:"•";position:absolute;left:2px;color:var(--accent)}
+code{background:rgba(0,162,255,.12);color:#7fd0ff;padding:2px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.95em}
+pre{background:#050a12;border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;color:#d7e4f0;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.dl{margin:4px 0}
+.dl a{display:inline-block;margin:3px 14px 3px 0}
+.gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+figure{margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#050a12}
+figure img{width:100%;display:block}
+figcaption{padding:8px 12px;font-size:12px;color:var(--muted);word-break:break-all}
+.note{color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:26px;padding-top:14px}
+.back{text-align:center;margin-top:8px}
+hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>笑脸漏洞木马实验</h1>
+    <p class="subtitle">getuid / whoami / id 权限身份分析</p>
+    <p>网络安全实验报告</p>
+<p>——笑脸漏洞木马实验</p>
+<h2>一、实验目的</h2>
+<p>1. 了解远程管理与渗透测试实验环境的基本工作方式，认识相关命令行交互界面。</p>
+<p>2. 学习通过系统身份信息命令查看当前会话所使用的账户及权限信息。</p>
+<p>3. 结合实验输出，理解 root 用户、用户标识符（UID）和组标识符（GID）的含义。</p>
+<p>4. 提高网络安全意识，明确远程访问、设备接口及系统权限操作必须在获得授权的实验环境中进行。</p>
+<h2>二、实验环境</h2>
+<p>本次实验依据所提供的 Kali Linux 终端截图进行记录。截图显示实验使用了 Meterpreter 会话及其系统命令交互功能，并进一步启动了目标系统的命令行 Shell。</p>
+<p>具体目标系统版本、网络拓扑、漏洞编号、木马生成方式及实验设备配置未在截图中体现，因此本报告不对这些信息作推测。</p>
+<h2>三、实验原理</h2>
+<p>远程管理会话可以在授权测试环境中提供系统信息查看和命令交互能力。实验截图中出现的 getuid 命令用于查看当前会话对应的服务器用户身份；shell 命令用于进入目标系统的命令行环境。</p>
+<p>在类 Unix 系统中，whoami 用于显示当前有效用户名，id 用于显示用户及组身份信息。通常，UID 为 0 对应 root 超级用户。若命令输出为 uid=0(root)，说明当前命令行环境报告的身份具有 root 用户标识。</p>
+<p>需要注意：单张截图只能证明当时命令输出所呈现的状态，不能单独证明权限是通过何种漏洞获得，也不能证明目标系统已被持久控制。</p>
+<h2>四、实验过程</h2>
+<p>1. 在已授权的实验环境中建立测试会话，并查看可用的系统交互命令。</p>
+<p>2. 使用 getuid 查看当前会话对应的服务器用户身份。截图显示返回结果为“Server username: root”。</p>
+<p>3. 使用 shell 进入系统命令行环境。终端显示进程创建成功，并提示建立了命令通道。</p>
+<p>4. 在命令行环境中执行 whoami，返回结果为“root”。</p>
+<p>5. 执行 id，返回结果为“uid=0(root) gid=0(root)”，用于进一步核对当前用户和组身份。</p>
+<p>6. 对终端输出进行截图保存，作为本次实验的结果记录。</p>
+<h2>五、实验结果与截图</h2>
+<p>下图为本次实验提供的终端截图。根据截图，getuid 返回服务器用户名 root；进入 Shell 后，whoami 同样返回 root，id 命令显示 UID 和 GID 均为 0。上述结果表明，该会话中的命令行环境报告当前身份为 root。</p>
+<p>图1  实验终端运行结果</p>
+<h2>六、实验结果分析</h2>
+<p>从截图可以确认以下信息：</p>
+<p>（1）会话身份查询结果为 root，说明当前会话报告的服务器用户名是 root。</p>
+<p>（2）Shell 创建成功，终端随后能够执行 whoami 和 id 等系统身份查询命令。</p>
+<p>（3）whoami 输出 root，id 输出 uid=0(root) gid=0(root)，两项结果相互印证，说明当前命令行环境中的有效用户身份为 root。</p>
+<p>（4）截图上方列出了摄像头、麦克风等相关命令的帮助信息，但没有显示实际执行这些命令。因此，不能据此认定摄像头或麦克风曾被访问或采集。</p>
+<p>（5）实验截图没有展示漏洞触发过程、权限变化前后的对比或目标主机的独立验证信息，因此无法仅凭该截图判断具体漏洞成因及权限获取路径。</p>
+<h2>七、实验安全与注意事项</h2>
+<p>本实验内容应仅用于本人拥有或明确获得授权的隔离测试环境。不得将远程控制能力用于未经许可的设备、账户或网络。涉及摄像头、麦克风、文件和账户信息等敏感资源时，应遵守隐私保护和相关法律法规。实验结束后应关闭测试会话，恢复实验环境，并妥善保管实验记录。</p>
+<h2>八、实验总结</h2>
+<p>通过本次实验，我了解了远程会话中系统身份查询与命令行交互的基本过程，并掌握了使用 whoami 和 id 查看当前用户权限信息的方法。实验结果中，whoami 返回 root，id 显示 uid=0(root) gid=0(root)，说明当前命令行环境报告的身份为 root。</p>
+<p>本次实验也让我认识到，网络安全测试必须建立在合法授权的基础上。对于实验结果，应以实际输出为依据，区分已经验证的事实与尚未验证的推测，避免对漏洞原理和权限获取过程作出没有证据支持的结论。</p>
+    <h2>实验截图</h2><div class='gallery'><figure><img src="Screenshot 2026-11-22 183236.png" alt="Screenshot 2026-11-22 183236.png" loading="lazy"><figcaption>Screenshot 2026-11-22 183236.png</figcaption></figure></div>
+    <h2>附件下载</h2><p class='dl'><a href="笑脸漏洞实验报告.docx">📄 下载原报告（Word）</a></p>
+    <p class="note">本页内容整理自个人学习笔记，仅供学习交流。</p>
+  </div>
+  <div class="back"><a href="../">&larr; 返回</a></div>
+</div>
+</body>
+</html>

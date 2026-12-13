@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>子网掩码运算报告</title>
+<style>
+:root{--bg:#0b1220;--card:rgba(15,20,30,.85);--border:rgba(255,255,255,.12);--accent:#00a2ff;--text:#e6edf3;--muted:#9aa7b4}
+*{box-sizing:border-box}
+body{margin:0;padding:48px 20px;background:linear-gradient(160deg,#0b1220 0%,#0d1b2e 50%,#0b1220 100%);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);padding:36px;margin-bottom:24px}
+h1{text-align:center;color:#fff;text-shadow:0 0 14px rgba(0,162,255,.8);margin:0 0 6px}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 24px}
+h2{color:var(--accent);border-left:4px solid var(--accent);padding-left:12px;margin-top:30px}
+h3{color:#cfe3ff}
+p{margin:10px 0}
+p.li{margin:6px 0;padding-left:18px;position:relative}
+p.li::before{content:"•";position:absolute;left:2px;color:var(--accent)}
+code{background:rgba(0,162,255,.12);color:#7fd0ff;padding:2px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.95em}
+pre{background:#050a12;border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;color:#d7e4f0;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.dl{margin:4px 0}
+.dl a{display:inline-block;margin:3px 14px 3px 0}
+.gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+figure{margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#050a12}
+figure img{width:100%;display:block}
+figcaption{padding:8px 12px;font-size:12px;color:var(--muted);word-break:break-all}
+.note{color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:26px;padding-top:14px}
+.back{text-align:center;margin-top:8px}
+hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>子网掩码运算报告</h1>
+    <p class="subtitle">原理、AND 运算与子网划分案例</p>
+    <p>子网掩码运算报告</p>
+<p>一、报告概述</p>
+<p>本报告阐述子网掩码的基本原理与运算方法，并通过具体案例演示子网划分与网络地址计算过程，为网络规划与IP地址管理提供参考。</p>
+<p>二、基础知识</p>
+<p>IP地址是32位二进制数，分为网络部分和主机部分，通常用点分十进制表示（如192.168.1.10）。子网掩码同样是32位二进制数，网络位为1、主机位为0，用于区分IP地址中的网络号和主机号。CIDR表示法如192.168.1.0/24，其中"/24"表示掩码前24位为1。</p>
+<p>常用子网掩码对照：/24对应255.255.255.0，可用主机数254台；/25对应255.255.255.128，可用主机数126台；/26对应255.255.255.192，可用主机数62台；/27对应255.255.255.224，可用主机数30台；/28对应255.255.255.240，可用主机数14台；/29对应255.255.255.248，可用主机数6台；/30对应255.255.255.252，可用主机数2台。可用主机数计算公式为2的(32-前缀长度)次方再减2，减去的2分别是网络地址和广播地址。</p>
+<p>三、核心运算方法</p>
+<p>网络地址计算采用AND运算，将IP地址与子网掩码逐位进行逻辑与运算，结果即为网络地址。广播地址计算是将网络地址的主机位全部置为1。可用主机地址范围为网络地址加1至广播地址减1。</p>
+<p>四、运算案例</p>
+<p>案例一，基本网络地址计算。已知IP地址为192.168.10.130，子网掩码为255.255.255.192（/26）。转换为二进制后，IP地址为11000000.10101000.00001010.10000010，掩码为11111111.11111111.11111111.11000000。进行AND运算得网络地址11000000.10101000.00001010.10000000，即192.168.10.128。将主机位后6位全置1得广播地址11000000.10101000.00001010.10111111，即192.168.10.191。可用主机范围为192.168.10.129至192.168.10.190，共62个。</p>
+<p>案例二，子网划分。需求为将172.16.0.0/16划分为至少6个子网，每个子网容纳不少于1000台主机。需子网数不少于6，借位n满足2的n次方不小于6，取n=3即8个子网；剩余主机位为16减3等于13，每子网主机数为2的13次方减2等于8190，满足要求；新前缀长度为/19，掩码为255.255.224.0。前4个子网结果为：第1个子网网络地址172.16.0.0，广播地址172.16.31.255，可用范围172.16.0.1至172.16.31.254；第2个子网网络地址172.16.32.0，广播地址172.16.63.255，可用范围172.16.32.1至172.16.63.254；第3个子网网络地址172.16.64.0，广播地址172.16.95.255，可用范围172.16.64.1至172.16.95.254；第4个子网网络地址172.16.96.0，广播地址172.16.127.255，可用范围172.16.96.1至172.16.127.254。块大小计算为256减224等于32，子网间隔为32。</p>
+<p>案例三，判断两IP是否同网段。已知IP-A为10.1.5.20，IP-B为10.1.6.30，掩码为255.255.254.0（/23）。IP-A与掩码AND运算得10.1.4.0，IP-B与掩码AND运算得10.1.6.0，网络地址不同，两IP不在同一网段。需注意/23掩码下，第三段为偶数起始的相邻两个/24网段合并为一个子网，块大小等于2。</p>
+<p>五、快速计算技巧总结</p>
+<p>块大小法：块大小等于256减去掩码中变化的那一段数值，网络地址为该段数值向下取整到块大小的整数倍。主机数公式为2的H次方减2，H为主机位数。子网数公式为2的N次方，N为借位数。CIDR前缀与掩码换算中，前缀长度即掩码中1的个数。</p>
+<p>六、结论</p>
+<p>子网掩码运算的核心在于二进制AND运算与主机位边界识别。掌握块大小法与公式换算，能够快速完成网络地址、广播地址、可用主机范围及子网划分的计算，为网络设计与故障排查提供有效支撑。</p>
+    
+    <h2>附件下载</h2><p class='dl'><a href="子网掩码运算报告.docx">📄 下载原报告（Word）</a></p>
+    <p class="note">本页内容整理自个人学习笔记，仅供学习交流。</p>
+  </div>
+  <div class="back"><a href="../">&larr; 返回</a></div>
+</div>
+</body>
+</html>

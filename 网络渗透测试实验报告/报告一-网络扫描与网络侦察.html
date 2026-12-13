@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实验报告一 · 网络扫描与网络侦察</title>
+<style>
+:root{--bg:#0b1220;--card:rgba(15,20,30,.85);--border:rgba(255,255,255,.12);--accent:#00a2ff;--text:#e6edf3;--muted:#9aa7b4}
+*{box-sizing:border-box}
+body{margin:0;padding:48px 20px;background:linear-gradient(160deg,#0b1220 0%,#0d1b2e 50%,#0b1220 100%);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);padding:36px;margin-bottom:24px}
+h1{text-align:center;color:#fff;text-shadow:0 0 14px rgba(0,162,255,.8);margin:0 0 6px}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 24px}
+h2{color:var(--accent);border-left:4px solid var(--accent);padding-left:12px;margin-top:30px}
+h3{color:#cfe3ff}
+p{margin:10px 0}
+p.li{margin:6px 0;padding-left:18px;position:relative}
+p.li::before{content:"•";position:absolute;left:2px;color:var(--accent)}
+code{background:rgba(0,162,255,.12);color:#7fd0ff;padding:2px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.95em}
+pre{background:#050a12;border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;color:#d7e4f0;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.dl{margin:4px 0}
+.dl a{display:inline-block;margin:3px 14px 3px 0}
+.gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+figure{margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#050a12}
+figure img{width:100%;display:block}
+figcaption{padding:8px 12px;font-size:12px;color:var(--muted);word-break:break-all}
+.note{color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:26px;padding-top:14px}
+.back{text-align:center;margin-top:8px}
+hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>实验报告一 · 网络扫描与网络侦察</h1>
+    <p class="subtitle">被动扫描 / Nmap / WinHex / Goby</p>
+    <p>桂林电子科技大学2026-2027学年 第 1学期</p>
+<p>网络渗透测试实验报告</p>
+<h3>实验目的和要求</h3>
+<p>一．</p>
+<p>被动扫描：1、用搜索引擎Google、百度或AI搜索麻省理工学院网站中文件名包含“network security”的pdf文档，截图搜索得到的页面。</p>
+<p>2、编码解码</p>
+<p>将Z29vZCBnb29kIHN0dWR5IQ==解码。截图。</p>
+<p>3、地址信息</p>
+<p>3.1内网中捕获到一个以太帧，源MAC地址为：98-CA-33-02-27-B5；目的IP地址为：202.193.64.34，回答问题：该用户使用的什么品牌的设备，访问的是什么网站？并附截图。</p>
+<p>3.2 访问https://whatismyipaddress.com得到MyIP信息，利用ipconfig(Windows)或ifconfig(Linux)查看本机IP地址，两者值相同吗？如果不相同的话，说明原因。</p>
+<p>4、利用ZoomEye搜索一个基于WordPress的CMS网站，查阅资料描述其可能存在的安全问题。</p>
+<p>二．Nmap使用</p>
+<p>5.1利用NMAP扫描Metasploitable2（需下载虚拟机镜像）的端口开放情况。并附截图。说明其中四个端口的提供的服务，查阅资料，简要说明该服务的功能。</p>
+<p>5.2利用NMAP扫描Metasploitable2的操作系统类型，并附截图。</p>
+<p>5.3 利用NMAP穷举 Metasploitable2上dvwa的登录账号和密码。</p>
+<p>6、Winhex简单数据恢复与取证</p>
+<p>6.1 elephant.jpg不能打开了，利用WinHex修复，说明修复过程。</p>
+<p>6.2 尝试使用数据恢复软件恢复你的U盘中曾经删除的文件。</p>
+<p>7、（该步骤两位同学配合完成）某个同学手机作为热点，两台物理机连接到该热点，两台物理机都开启Wireshark，PC1 ping PC2。</p>
+<p>7.1 Wireshark中如何仅查看两机间ping操作产生的流量，你定义的过滤规则是什么？并进行分析，ping操作用到什么协议？</p>
+<p>7.2 ping作为一个应用，是否用到传输层协议，如果用到是哪一个传输层协议（TCP或UDP）</p>
+<p>8、gobyhttps://gobies.org/应用，安装并试用该漏洞扫描器，扫描结果截图并分析。</p>
+<h3>2. 实验步骤</h3>
+<p>1. network security关键词文章搜索：</p>
+<p>2.解码</p>
+<p>3.1</p>
+<p>用户使用的是苹果设备，访问的是桂林电子科技大学的旧网址</p>
+<p>3.2</p>
+<p>查询出来并不相同，是因为ipconfig 查的是本机网卡在局域网内的地址，whatismyipaddress 看到的是本机流量到达互联网时的出口地址；两者之间隔着 NAT 转换。</p>
+<p>4对于zoomeye查找到的网站安全评估：</p>
+<p>5.1</p>
+<p>5.2</p>
+<p>数据包中转站ttl=64一般只能是linux系统</p>
+<p>5.3</p>
+<p>6.1</p>
+<p>7.1 7.2</p>
+<h3>3. 实验小结</h3>
+<p>通过本次实验，我学习了网络扫描与网络侦察的基本方法，掌握了 Nmap、Wireshark、WinHex、Goby 等工具的基本使用，了解了 IP 地址分析、端口扫描、数据包捕获和漏洞检测等相关知识。通过实际操作，我加深了对网络安全技术的理解，也提高了动手实践能力。同时，我认识到自己在网络协议分析和漏洞检测方面还存在不足，今后会继续加强理论学习和实践操作，提高自身的网络安全专业技能。</p>
+    
+    <h2>附件下载</h2><p class='dl'><a href="网络渗透测试实验报告.docx">📄 下载原报告（Word）</a></p>
+    <p class="note">本页内容整理自个人学习笔记，仅供学习交流。</p>
+  </div>
+  <div class="back"><a href="./">&larr; 返回</a></div>
+</div>
+</body>
+</html>

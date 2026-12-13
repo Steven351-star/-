@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>curl 主动扫描报告</title>
+<style>
+:root{--bg:#0b1220;--card:rgba(15,20,30,.85);--border:rgba(255,255,255,.12);--accent:#00a2ff;--text:#e6edf3;--muted:#9aa7b4}
+*{box-sizing:border-box}
+body{margin:0;padding:48px 20px;background:linear-gradient(160deg,#0b1220 0%,#0d1b2e 50%,#0b1220 100%);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);padding:36px;margin-bottom:24px}
+h1{text-align:center;color:#fff;text-shadow:0 0 14px rgba(0,162,255,.8);margin:0 0 6px}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 24px}
+h2{color:var(--accent);border-left:4px solid var(--accent);padding-left:12px;margin-top:30px}
+h3{color:#cfe3ff}
+p{margin:10px 0}
+p.li{margin:6px 0;padding-left:18px;position:relative}
+p.li::before{content:"•";position:absolute;left:2px;color:var(--accent)}
+code{background:rgba(0,162,255,.12);color:#7fd0ff;padding:2px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.95em}
+pre{background:#050a12;border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;color:#d7e4f0;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.dl{margin:4px 0}
+.dl a{display:inline-block;margin:3px 14px 3px 0}
+.gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+figure{margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#050a12}
+figure img{width:100%;display:block}
+figcaption{padding:8px 12px;font-size:12px;color:var(--muted);word-break:break-all}
+.note{color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:26px;padding-top:14px}
+.back{text-align:center;margin-top:8px}
+hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>curl 主动扫描报告</h1>
+    <p class="subtitle">安全响应头与敏感路径主动探测</p>
+    <p>curl主动扫描报告</p>
+<p>一、扫描概述</p>
+<p>本次扫描使用curl对目标Web服务进行主动探测，重点检查安全响应头配置与敏感路径暴露情况。扫描目标为授权测试地址，扫描时间与执行人均记录在案。</p>
+<p>二、扫描方法</p>
+<p>采用curl发送HEAD与GET请求，提取响应头信息并检测常见敏感文件路径的可访问性。HEAD请求用于获取服务器返回的安全头字段，GET请求用于验证特定路径是否返回非404状态码。</p>
+<p>三、主要发现</p>
+<p>安全响应头方面，检测目标是否配置Strict-Transport-Security（HSTS）、X-Frame-Options、X-Content-Type-Options及Content-Security-Policy。若HSTS缺失，用户首次访问可能面临SSL剥离风险。敏感路径方面，对/.env、/.git/config、/backup.sql、/phpinfo.php等常见泄露点进行探测。返回200且内容非空的路径需人工复核确认。</p>
+<p>四、结论</p>
+<p>本次curl主动扫描完成了基础层面的安全配置核查。发现的安全头缺失项与敏感路径暴露情况需结合业务实际评估风险等级，建议对确认暴露的敏感路径立即限制访问，并补齐缺失的安全响应头。</p>
+    <h2>实验截图</h2><div class='gallery'><figure><img src="Screenshot 2026-11-22 180511.png" alt="Screenshot 2026-11-22 180511.png" loading="lazy"><figcaption>Screenshot 2026-11-22 180511.png</figcaption></figure></div>
+    <h2>附件下载</h2><p class='dl'><a href="curl主动扫描.docx">📄 下载原报告（Word）</a></p>
+    <p class="note">本页内容整理自个人学习笔记，仅供学习交流。</p>
+  </div>
+  <div class="back"><a href="../">&larr; 返回</a></div>
+</div>
+</body>
+</html>

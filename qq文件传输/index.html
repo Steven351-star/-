@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QQ局域网文件传输明文风险分析</title>
+<style>
+:root{--bg:#0b1220;--card:rgba(15,20,30,.85);--border:rgba(255,255,255,.12);--accent:#00a2ff;--text:#e6edf3;--muted:#9aa7b4}
+*{box-sizing:border-box}
+body{margin:0;padding:48px 20px;background:linear-gradient(160deg,#0b1220 0%,#0d1b2e 50%,#0b1220 100%);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);padding:36px;margin-bottom:24px}
+h1{text-align:center;color:#fff;text-shadow:0 0 14px rgba(0,162,255,.8);margin:0 0 6px}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 24px}
+h2{color:var(--accent);border-left:4px solid var(--accent);padding-left:12px;margin-top:30px}
+h3{color:#cfe3ff}
+p{margin:10px 0}
+p.li{margin:6px 0;padding-left:18px;position:relative}
+p.li::before{content:"•";position:absolute;left:2px;color:var(--accent)}
+code{background:rgba(0,162,255,.12);color:#7fd0ff;padding:2px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.95em}
+pre{background:#050a12;border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;color:#d7e4f0;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.dl{margin:4px 0}
+.dl a{display:inline-block;margin:3px 14px 3px 0}
+.gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+figure{margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#050a12}
+figure img{width:100%;display:block}
+figcaption{padding:8px 12px;font-size:12px;color:var(--muted);word-break:break-all}
+.note{color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:26px;padding-top:14px}
+.back{text-align:center;margin-top:8px}
+hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>QQ局域网文件传输明文风险分析</h1>
+    <p class="subtitle">基于 Wireshark 抓包的分析</p>
+    <p>网络安全实验报告</p>
+<h3>QQ局域网文件传输
+明文风险分析</h3>
+<p>基于 Wireshark 抓包截图的初步分析</p>
+<h2>一、实验目的</h2>
+<p>通过 Wireshark 对局域网通信进行观察，了解应用程序在本地网络中传输数据时可能产生的信息暴露风险。本实验重点关注 QQ 局域网文件传输过程中，文件内容或相关数据是否以明文形式出现在网络数据包中，并学习如何根据协议字段、通信端点和数据内容判断抓包证据是否能够支持相应结论。</p>
+<h2>二、实验原理</h2>
+<p>局域网内的设备通常通过无线局域网或有线网络交换数据。若应用程序在传输文件时未对文件数据进行有效加密，同一网络中具备相应抓包权限的观察者，在特定网络条件下可能看到可识别的文件内容或其他敏感信息。这会带来信息泄露风险。</p>
+<p>需要注意：抓到数据包并不等于证明文件传输是明文。判断明文传输，通常需要确认数据包确实属于目标应用的文件传输会话，并在合法、受控的测试中观察到可识别的文件内容或可还原的数据。仅出现设备名称、IP 地址或局域网发现协议字段，不能直接证明 QQ 文件内容以明文传输。</p>
+<h2>三、实验环境与工具</h2>
+<p class="li">抓包工具：Wireshark。</p>
+<p class="li">网络环境：WLAN 局域网。</p>
+<p class="li">观察对象：截图中出现的主机地址 10.119.100.142。</p>
+<p class="li">过滤条件：ip.addr == 10.119.100.142。</p>
+<p class="li">证据材料：用户提供的两张 Wireshark 抓包截图。</p>
+<h2>四、实验过程与截图分析</h2>
+<p>首先在 Wireshark 中选择 WLAN 网络接口进行数据包捕获，并使用显示过滤器 “ip.addr == 10.119.100.142”筛选与指定主机有关的数据包。截图中可见两条记录，其协议均显示为 LLMNR，目标地址为 224.0.0.252。</p>
+<p>图1  Wireshark 中筛选指定主机后的数据包列表</p>
+<p>随后打开其中一条数据包查看详细字段。根据截图，数据包的 IPv4 源地址为 10.119.100.142，目的地址为 224.0.0.252；上层协议为 UDP，源端口为 57883，目的端口为 5355；Wireshark 将其解析为 Link-local Multicast Name Resolution（LLMNR）查询。数据内容中可以看到主机名字符串“STEVEN-ALIEN”。</p>
+<p>图2  单条数据包的协议字段及数据内容</p>
+<h2>五、实验结果与分析</h2>
+<p>从现有截图可以确认：捕获到的两条数据包属于 LLMNR 名称解析流量，而不是截图中明确标识的 QQ 文件传输数据。LLMNR 是局域网名称解析相关协议，截图显示主机向组播地址 224.0.0.252 发送查询，查询内容涉及主机名“STEVEN-ALIEN”。</p>
+<p>因此，这两张截图能够说明抓包过程中观察到了局域网内可见的名称解析信息，但不能单独证明 QQ 文件内容以明文传输。目前证据中没有显示 QQ 文件传输会话的明确标识，也没有展示被传输文件的内容或可识别的文件数据。若直接据此认定“QQ 文件传输存在明文漏洞”，结论会超出现有证据所能支持的范围。</p>
+<h2>六、风险说明</h2>
+<p>如果后续在授权测试环境中确认 QQ 文件传输的数据内容能够被同一局域网中的其他设备直接识别或还原，则可能产生文件内容泄露、隐私信息暴露等风险。风险程度还取决于网络隔离情况、无线网络安全配置、应用程序实际采用的传输协议以及是否存在额外的加密或完整性保护。</p>
+<p>在尚未完成上述验证前，本实验将该问题表述为“待验证的明文传输风险”，而不将其认定为已经证实的 QQ 漏洞。</p>
+<h2>七、改进建议</h2>
+<p class="li">应用层应对文件传输内容进行可靠加密，避免仅依赖局域网环境作为安全边界。</p>
+<p class="li">传输过程应具备必要的身份校验与完整性保护，降低数据被窃听或篡改的风险。</p>
+<p class="li">用户应使用可信的无线网络，避免在开放或来源不明的局域网中传输敏感文件。</p>
+<p class="li">对实验结论应保留完整抓包文件及必要的会话信息，并区分 LLMNR 等网络发现流量与真正的文件传输流量。</p>
+<h2>八、实验总结</h2>
+<p>本次实验使用 Wireshark 对 WLAN 流量进行捕获，并通过 IP 地址过滤和数据包详情分析，识别出 LLMNR 协议及其查询内容，了解了局域网抓包中协议字段和数据内容的基本查看方法。实验也说明了网络安全分析必须以数据证据为依据：看到明文字符串并不代表目标应用的文件内容也以明文传输。要验证 QQ 局域网文件传输是否存在明文风险，还需要在自有设备和授权环境中，围绕一次明确的文件传输行为收集对应数据包，再根据协议、通信端点和负载内容作出判断。</p>
+<h2>九、证据说明</h2>
+<p>本报告中的图1、图2均来自用户提供的 Wireshark 截图。报告分析仅依据截图中可见的信息，未将截图未显示的 QQ 文件传输过程或文件内容作为已发生事实。</p>
+    <h2>实验截图</h2><div class='gallery'><figure><img src="69d023515c23fafd2172809806549821.png" alt="69d023515c23fafd2172809806549821.png" loading="lazy"><figcaption>69d023515c23fafd2172809806549821.png</figcaption></figure><figure><img src="cf8f06b6e421d5f44f56f92defdb8568.png" alt="cf8f06b6e421d5f44f56f92defdb8568.png" loading="lazy"><figcaption>cf8f06b6e421d5f44f56f92defdb8568.png</figcaption></figure></div>
+    <h2>附件下载</h2><p class='dl'><a href="QQ局域网文件传输明文风险分析实验报告.docx">📄 下载原报告（Word）</a></p>
+    <p class="note">本页内容整理自个人学习笔记，仅供学习交流。</p>
+  </div>
+  <div class="back"><a href="../">&larr; 返回</a></div>
+</div>
+</body>
+</html>

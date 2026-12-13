@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>皮卡丘靶场 · 暴力破解学习报告</title>
+<style>
+:root{--bg:#0b1220;--card:rgba(15,20,30,.85);--border:rgba(255,255,255,.12);--accent:#00a2ff;--text:#e6edf3;--muted:#9aa7b4}
+*{box-sizing:border-box}
+body{margin:0;padding:48px 20px;background:linear-gradient(160deg,#0b1220 0%,#0d1b2e 50%,#0b1220 100%);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);padding:36px;margin-bottom:24px}
+h1{text-align:center;color:#fff;text-shadow:0 0 14px rgba(0,162,255,.8);margin:0 0 6px}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 24px}
+h2{color:var(--accent);border-left:4px solid var(--accent);padding-left:12px;margin-top:30px}
+h3{color:#cfe3ff}
+p{margin:10px 0}
+p.li{margin:6px 0;padding-left:18px;position:relative}
+p.li::before{content:"•";position:absolute;left:2px;color:var(--accent)}
+code{background:rgba(0,162,255,.12);color:#7fd0ff;padding:2px 6px;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:.95em}
+pre{background:#050a12;border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;color:#d7e4f0;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.dl{margin:4px 0}
+.dl a{display:inline-block;margin:3px 14px 3px 0}
+.gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+figure{margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#050a12}
+figure img{width:100%;display:block}
+figcaption{padding:8px 12px;font-size:12px;color:var(--muted);word-break:break-all}
+.note{color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:26px;padding-top:14px}
+.back{text-align:center;margin-top:8px}
+hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>皮卡丘靶场 · 暴力破解学习报告</h1>
+    <p class="subtitle">基于表单的暴力破解 / 验证码绕过 / Token 防爆破</p>
+    <p>暴力破解关卡实验报告</p>
+<p>皮卡丘第一关暴力破解：</p>
+<p>首先是最基础的基于表单的暴力破解，简单来说就是给爆破软件一串可能的账户名和密码，让爆破软件用这些数据一一发送请求尝试枚举出正确的账号和对应密码，就比如皮卡丘提供了以下账户：</p>
+<p>于是我们就有了对应的表单，当然先给网站发送post请求，并在burp suite上捕获post数据</p>
+<p>然后我们就会发现这个网站对于用户的账户信息传输方式是明文传输，并且没有任何安全措施，我们就可以放心大胆的填写表单，然后对网站进行爆破啦</p>
+<p>如上就是我设置好的对应账户和密码的两组表单，然后我们就可以点击start attack开始爆破</p>
+<p>于是我们就得到了这张结果，我们可以选择从下面的request查看返回的结果是不是success，但没这个必要，毕竟返回的字符长度是不一样的，我们就可以直接从右边字符长度不一样的几个看出哪些是我们要的正确结果，如图，前三行正是我们要的账户和密码，我就破解成功了</p>
+<p>接下来是验证码绕过，验证码绕过分为两种情况，第一种就是后端服务器给出的验证码。首先依旧是随便输入账户和密码来检查一下验证码的机制</p>
+<p>如图，我们可以发现如果验证码输入错误会导致验证码刷新，再看burp suite这边</p>
+<p>可以发现除了用户名和密码以外多出了一个vcode的验证码的参数，我们刚刚发现了如果在网页上输错验证码会导致页面刷新同时刷新验证码，我们再看看发送表单会不会使得验证码刷新</p>
+<p>这是我发送了两次表单后验证码的情况，可见验证码不会因为表单发送而刷新页面，然后接下来我们就可以重复上述第一关的操作解开第二关了。</p>
+<p>第二种情况就是在前端进行验证码验证（on client）</p>
+<p>依旧尝试在网页上输入，查看验证码机制</p>
+<p>可见报错是在前端报的错，并且在burp suite上没抓到相应的包，那我们再试一下能不能再前端把验证码输正确然后再看能否抓包</p>
+<p>如图，能看到在前端输入正确的验证码后就能正常进入，然后我们再试一下发送表单会不会导致验证码刷新</p>
+<p>可见漏洞就在这里，发送表单不会使得验证码刷新，也就意味这可以像之前那样再次暴力破解</p>
+<p>然后最后一关token放爆破，和之前一样先输入密码捕获网页数据，但这次我们会发现参数里面多了一项token，并且每次发送表单token都会刷新</p>
+<p>接下来我们就要观察一下token的使用规律了</p>
+<p>通过右侧的返回值和左侧上下两次表单发送不难发现，每次token使用的值都是上一次返回的token值，然后这个时候我们就可以用交叉爆破的方式去破解，把上次返回的token值代入到下一次的token输入中</p>
+<p>下面这张图是每次同时获取的次数，由于每次token只会对应唯一一个值，而这里默认的是同时获取十次，极有可能导致获取的值与下次不匹配，因此我们要改成一次</p>
+<p>然后我们在前端源代码里面可以发现填入的地方有个隐藏值，我们找到并把它拿下来再填到burp suite中</p>
+<p>前面的账户和密码表单就和第一个实验一模一样，因此就像之前一样就可以了</p>
+<p>暴力破解这一关卡就通过了！</p>
+    <h2>实验截图</h2><div class='gallery'><figure><img src="暴力破解/on client/Screenshot 2026-12-10 194603.png" alt="Screenshot 2026-12-10 194603.png" loading="lazy"><figcaption>Screenshot 2026-12-10 194603.png</figcaption></figure><figure><img src="暴力破解/on client/Screenshot 2026-12-10 194632.png" alt="Screenshot 2026-12-10 194632.png" loading="lazy"><figcaption>Screenshot 2026-12-10 194632.png</figcaption></figure><figure><img src="暴力破解/on client/Screenshot 2026-12-10 194806.png" alt="Screenshot 2026-12-10 194806.png" loading="lazy"><figcaption>Screenshot 2026-12-10 194806.png</figcaption></figure><figure><img src="暴力破解/on client/Screenshot 2026-12-10 195011.png" alt="Screenshot 2026-12-10 195011.png" loading="lazy"><figcaption>Screenshot 2026-12-10 195011.png</figcaption></figure><figure><img src="暴力破解/on client/Screenshot 2026-12-10 195046.png" alt="Screenshot 2026-12-10 195046.png" loading="lazy"><figcaption>Screenshot 2026-12-10 195046.png</figcaption></figure><figure><img src="暴力破解/on client/Screenshot 2026-12-10 195127.png" alt="Screenshot 2026-12-10 195127.png" loading="lazy"><figcaption>Screenshot 2026-12-10 195127.png</figcaption></figure><figure><img src="暴力破解/on client/Screenshot 2026-12-10 225121.png" alt="Screenshot 2026-12-10 225121.png" loading="lazy"><figcaption>Screenshot 2026-12-10 225121.png</figcaption></figure><figure><img src="暴力破解/on server/Screenshot 2026-12-10 192408.png" alt="Screenshot 2026-12-10 192408.png" loading="lazy"><figcaption>Screenshot 2026-12-10 192408.png</figcaption></figure><figure><img src="暴力破解/on server/Screenshot 2026-12-10 192432.png" alt="Screenshot 2026-12-10 192432.png" loading="lazy"><figcaption>Screenshot 2026-12-10 192432.png</figcaption></figure><figure><img src="暴力破解/on server/Screenshot 2026-12-10 193044.png" alt="Screenshot 2026-12-10 193044.png" loading="lazy"><figcaption>Screenshot 2026-12-10 193044.png</figcaption></figure><figure><img src="暴力破解/on server/Screenshot 2026-12-10 193101.png" alt="Screenshot 2026-12-10 193101.png" loading="lazy"><figcaption>Screenshot 2026-12-10 193101.png</figcaption></figure><figure><img src="暴力破解/on server/Screenshot 2026-12-10 193124.png" alt="Screenshot 2026-12-10 193124.png" loading="lazy"><figcaption>Screenshot 2026-12-10 193124.png</figcaption></figure><figure><img src="暴力破解/on server/Screenshot 2026-12-10 193136.png" alt="Screenshot 2026-12-10 193136.png" loading="lazy"><figcaption>Screenshot 2026-12-10 193136.png</figcaption></figure><figure><img src="暴力破解/token防爆破/Screenshot 2026-12-10 195330.png" alt="Screenshot 2026-12-10 195330.png" loading="lazy"><figcaption>Screenshot 2026-12-10 195330.png</figcaption></figure><figure><img src="暴力破解/token防爆破/Screenshot 2026-12-10 195350.png" alt="Screenshot 2026-12-10 195350.png" loading="lazy"><figcaption>Screenshot 2026-12-10 195350.png</figcaption></figure><figure><img src="暴力破解/token防爆破/Screenshot 2026-12-10 200952.png" alt="Screenshot 2026-12-10 200952.png" loading="lazy"><figcaption>Screenshot 2026-12-10 200952.png</figcaption></figure><figure><img src="暴力破解/token防爆破/Screenshot 2026-12-10 201030.png" alt="Screenshot 2026-12-10 201030.png" loading="lazy"><figcaption>Screenshot 2026-12-10 201030.png</figcaption></figure><figure><img src="暴力破解/token防爆破/Screenshot 2026-12-10 201619.png" alt="Screenshot 2026-12-10 201619.png" loading="lazy"><figcaption>Screenshot 2026-12-10 201619.png</figcaption></figure><figure><img src="暴力破解/token防爆破/Screenshot 2026-12-10 201712.png" alt="Screenshot 2026-12-10 201712.png" loading="lazy"><figcaption>Screenshot 2026-12-10 201712.png</figcaption></figure><figure><img src="暴力破解/token防爆破/Screenshot 2026-12-10 202036.png" alt="Screenshot 2026-12-10 202036.png" loading="lazy"><figcaption>Screenshot 2026-12-10 202036.png</figcaption></figure><figure><img src="暴力破解/token防爆破/Screenshot 2026-12-10 202800.png" alt="Screenshot 2026-12-10 202800.png" loading="lazy"><figcaption>Screenshot 2026-12-10 202800.png</figcaption></figure><figure><img src="暴力破解/token防爆破/Screenshot 2026-12-10 202823.png" alt="Screenshot 2026-12-10 202823.png" loading="lazy"><figcaption>Screenshot 2026-12-10 202823.png</figcaption></figure><figure><img src="暴力破解/token防爆破/Screenshot 2026-12-10 202925.png" alt="Screenshot 2026-12-10 202925.png" loading="lazy"><figcaption>Screenshot 2026-12-10 202925.png</figcaption></figure><figure><img src="暴力破解/token防爆破/Screenshot 2026-12-10 203037.png" alt="Screenshot 2026-12-10 203037.png" loading="lazy"><figcaption>Screenshot 2026-12-10 203037.png</figcaption></figure><figure><img src="暴力破解/基于表单的暴力破解/Screenshot 2026-12-10 190735.png" alt="Screenshot 2026-12-10 190735.png" loading="lazy"><figcaption>Screenshot 2026-12-10 190735.png</figcaption></figure><figure><img src="暴力破解/基于表单的暴力破解/Screenshot 2026-12-10 191110.png" alt="Screenshot 2026-12-10 191110.png" loading="lazy"><figcaption>Screenshot 2026-12-10 191110.png</figcaption></figure><figure><img src="暴力破解/基于表单的暴力破解/Screenshot 2026-12-10 191443.png" alt="Screenshot 2026-12-10 191443.png" loading="lazy"><figcaption>Screenshot 2026-12-10 191443.png</figcaption></figure><figure><img src="暴力破解/基于表单的暴力破解/Screenshot 2026-12-10 191547.png" alt="Screenshot 2026-12-10 191547.png" loading="lazy"><figcaption>Screenshot 2026-12-10 191547.png</figcaption></figure><figure><img src="暴力破解/基于表单的暴力破解/Screenshot 2026-12-10 191731.png" alt="Screenshot 2026-12-10 191731.png" loading="lazy"><figcaption>Screenshot 2026-12-10 191731.png</figcaption></figure><figure><img src="暴力破解/基于表单的暴力破解/Screenshot 2026-12-10 191956.png" alt="Screenshot 2026-12-10 191956.png" loading="lazy"><figcaption>Screenshot 2026-12-10 191956.png</figcaption></figure><figure><img src="暴力破解/基于表单的暴力破解/Screenshot 2026-12-10 192017.png" alt="Screenshot 2026-12-10 192017.png" loading="lazy"><figcaption>Screenshot 2026-12-10 192017.png</figcaption></figure><figure><img src="暴力破解/基于表单的暴力破解/Screenshot 2026-12-10 192103.png" alt="Screenshot 2026-12-10 192103.png" loading="lazy"><figcaption>Screenshot 2026-12-10 192103.png</figcaption></figure><figure><img src="暴力破解/基于表单的暴力破解/Screenshot 2026-12-10 192134.png" alt="Screenshot 2026-12-10 192134.png" loading="lazy"><figcaption>Screenshot 2026-12-10 192134.png</figcaption></figure><figure><img src="暴力破解/基于表单的暴力破解/Screenshot 2026-12-10 192140.png" alt="Screenshot 2026-12-10 192140.png" loading="lazy"><figcaption>Screenshot 2026-12-10 192140.png</figcaption></figure><figure><img src="暴力破解/基于表单的暴力破解/Screenshot 2026-12-10 203612.png" alt="Screenshot 2026-12-10 203612.png" loading="lazy"><figcaption>Screenshot 2026-12-10 203612.png</figcaption></figure></div>
+    <h2>附件下载</h2><p class='dl'><a href="暴力破解/皮卡丘暴力破解学习报告.docx">📄 下载原报告（Word）</a></p>
+    <p class="note">本页内容整理自个人学习笔记，仅供学习交流。</p>
+  </div>
+  <div class="back"><a href="../">&larr; 返回</a></div>
+</div>
+</body>
+</html>
